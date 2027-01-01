@@ -1,0 +1,70 @@
+# GitHub Actions for GitHub Pages
+
+## 1. Introduction
+
+GitHub Pages allows developers to host static websites directly from GitHub repositories.
+
+GitHub Actions can automate the website build and deployment process.
+
+## 2. Basic Workflow
+
+Create this file:
+
+`.github/workflows/pages.yml`
+
+```yaml
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+## 3. Repository Configuration
+
+1. Open repository Settings.
+2. Select Pages.
+3. Choose GitHub Actions as the deployment source.
+4. Push your workflow to the main branch.
+
+## 4. Important Notes
+
+- The website must contain valid static files.
+- Configure the correct publishing directory.
+- Use appropriate workflow permissions.
+- Keep deployment credentials secure.
+
+## 5. Conclusion
+
+GitHub Actions makes GitHub Pages deployment automatic.
+
+Every successful push to the configured branch can trigger a new website deployment.
